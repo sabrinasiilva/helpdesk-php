@@ -23,7 +23,8 @@ PHP 8.1+, MySQL/MariaDB, HTML e CSS.
 ## Como rodar
 
 ```bash
-mysql -u root < database/schema.sql
+mysql -u root -e "CREATE DATABASE helpdesk CHARACTER SET utf8mb4"
+mysql -u root helpdesk < database/schema.sql
 php database/seed.php
 php -S localhost:8000 -t public
 ```

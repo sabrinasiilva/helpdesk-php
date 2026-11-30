@@ -1,9 +1,3 @@
-CREATE DATABASE IF NOT EXISTS helpdesk
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE helpdesk;
-
 CREATE TABLE IF NOT EXISTS usuarios (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nome        VARCHAR(100) NOT NULL,
