@@ -21,7 +21,10 @@ $atual = basename($_SERVER['SCRIPT_NAME']);
             <a href="novo.php" class="<?= $atual === 'novo.php' ? 'ativo' : '' ?>">Novo chamado</a>
         </nav>
         <div class="quem">
-            <span><?= e($logado['nome']) ?> <small><?= $logado['perfil'] === 'tecnico' ? 'técnico' : 'usuário' ?></small></span>
+            <span class="nome">
+                <?= e($logado['nome']) ?>
+                <?php if ($logado['perfil'] === 'tecnico'): ?><span class="papel">técnico</span><?php endif; ?>
+            </span>
             <form method="post" action="logout.php">
                 <?= csrf_campo() ?>
                 <button type="submit" class="botao-link">Sair</button>

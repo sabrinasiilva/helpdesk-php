@@ -59,8 +59,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
 .topo nav a.ativo { color: var(--texto); border-bottom-color: var(--destaque); font-weight: 500; }
 
 .quem { margin-left: auto; display: flex; align-items: center; gap: 14px; }
-.quem small { color: var(--suave); margin-left: 2px; }
-.quem form { margin: 0; }
+.quem .nome { display: flex; align-items: center; gap: 2px; }
+.quem form { margin: 0; padding-left: 14px; border-left: 1px solid var(--linha); }
 
 /* blocos */
 
@@ -221,7 +221,8 @@ input:focus, select:focus, textarea:focus {
 @media (max-width: 600px) {
     main { padding: 20px 16px 64px; }
     .topo-conteudo { gap: 16px; padding: 0 16px; }
-    .quem span { display: none; }
+    .quem .nome { display: none; }
+    .quem form { padding-left: 0; border-left: 0; }
     .lado-a-lado { grid-template-columns: 1fr; }
     .caixa, .chamado-principal { padding: 20px; }
     .pagina-topo { align-items: center; }
