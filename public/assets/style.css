@@ -150,11 +150,12 @@ input:focus, select:focus, textarea:focus {
 
 /* status e prioridade */
 
-.etiqueta { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.etiqueta { white-space: nowrap; }
 .etiqueta-aberto::before,
 .etiqueta-em_andamento::before,
 .etiqueta-resolvido::before {
-    content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+    content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px;
+    border-radius: 50%; vertical-align: 1px;
 }
 .etiqueta-aberto::before { background: var(--aberto); }
 .etiqueta-em_andamento::before { background: var(--andamento); }

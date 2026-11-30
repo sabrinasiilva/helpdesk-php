@@ -4,6 +4,10 @@ Sistema de chamados de suporte em PHP e MySQL. O usuário abre um chamado, um t�
 
 Fiz sem framework para praticar PHP puro: PDO, sessões, controle de acesso e consultas SQL com filtros e agregações.
 
+**No ar:** https://sabrinasiilva.alwaysdata.net
+
+Para testar como técnico, entre com `tecnico@helpdesk.local` / `tecnico123`. Como usuário, crie uma conta ou use `ana@helpdesk.local` / `usuario123`.
+
 ## Funcionalidades
 
 - Cadastro e login
