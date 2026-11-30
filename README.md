@@ -8,6 +8,8 @@ Fiz sem framework para praticar PHP puro: PDO, sessões, controle de acesso e co
 
 Para testar como técnico, entre com `tecnico@helpdesk.local` / `tecnico123`. Como usuário, crie uma conta ou use `ana@helpdesk.local` / `usuario123`.
 
+![Lista de chamados vista pelo técnico](docs/lista.png)
+
 ## Funcionalidades
 
 - Cadastro e login
