@@ -1,5 +1,9 @@
 <?php
 
+if (file_exists(__DIR__ . '/config.local.php')) {
+    return require __DIR__ . '/config.local.php';
+}
+
 return [
     'db' => [
         'host' => getenv('DB_HOST') ?: '127.0.0.1',

@@ -31,7 +31,7 @@ php -S localhost:8000 -t public
 
 Depois é só abrir http://localhost:8000. O seed cria usuários e chamados de exemplo e mostra os logins no terminal.
 
-A conexão padrão é `root` sem senha em `127.0.0.1`, como no XAMPP. Para mudar, use as variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASS`.
+A conexão padrão é `root` sem senha em `127.0.0.1`, como no XAMPP. Para mudar, use as variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASS`, ou crie um `config/config.local.php` no mesmo formato do `config.php` (ele fica fora do git).
 
 ## Estrutura
 
