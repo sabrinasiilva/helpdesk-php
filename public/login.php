@@ -25,6 +25,7 @@ require __DIR__ . '/../src/views/cabecalho.php';
 ?>
 <section class="caixa estreita">
     <h1>Entrar</h1>
+    <p class="sub">Acesse para abrir e acompanhar seus chamados.</p>
     <form method="post" class="formulario">
         <?= csrf_campo() ?>
         <label>E-mail

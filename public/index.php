@@ -61,30 +61,33 @@ if ($tecnico) {
 $titulo = 'Chamados';
 require __DIR__ . '/../src/views/cabecalho.php';
 ?>
-<div class="titulo-linha">
-    <h1><?= $tecnico ? 'Todos os chamados' : 'Meus chamados' ?></h1>
-    <a class="botao" href="novo.php">Abrir chamado</a>
+<div class="pagina-topo">
+    <div>
+        <h1><?= $tecnico ? 'Todos os chamados' : 'Meus chamados' ?></h1>
+        <p class="sub"><?= count($chamados) === 1 ? '1 chamado' : count($chamados) . ' chamados' ?></p>
+    </div>
+    <a class="botao" href="novo.php">Novo chamado</a>
 </div>
 
 <?php if ($resumo): ?>
-    <section class="resumo">
-        <div><strong><?= (int) $resumo['abertos'] ?></strong><span>abertos</span></div>
-        <div><strong><?= (int) $resumo['em_andamento'] ?></strong><span>em andamento</span></div>
-        <div><strong><?= (int) $resumo['resolvidos'] ?></strong><span>resolvidos</span></div>
-        <div><strong><?= $resumo['horas_media'] !== null ? e(str_replace('.', ',', (string) $resumo['horas_media'])) . ' h' : '—' ?></strong><span>tempo médio até resolver</span></div>
-    </section>
+    <dl class="numeros">
+        <div><dt>Abertos</dt><dd><?= (int) $resumo['abertos'] ?></dd></div>
+        <div><dt>Em andamento</dt><dd><?= (int) $resumo['em_andamento'] ?></dd></div>
+        <div><dt>Resolvidos</dt><dd><?= (int) $resumo['resolvidos'] ?></dd></div>
+        <div><dt>Tempo médio de resolução</dt><dd><?= $resumo['horas_media'] !== null ? e(str_replace('.', ',', (string) $resumo['horas_media'])) . ' h' : '—' ?></dd></div>
+    </dl>
 <?php endif; ?>
 
 <form method="get" class="filtros">
-    <input type="search" name="busca" value="<?= e($busca) ?>" placeholder="Buscar no título ou descrição">
-    <select name="status">
-        <option value="">Todos os status</option>
+    <input type="search" name="busca" value="<?= e($busca) ?>" placeholder="Buscar" aria-label="Buscar no título ou descrição">
+    <select name="status" aria-label="Status">
+        <option value="">Status</option>
         <?php foreach (STATUS as $valor => $nome): ?>
             <option value="<?= $valor ?>" <?= $status === $valor ? 'selected' : '' ?>><?= $nome ?></option>
         <?php endforeach; ?>
     </select>
-    <select name="prioridade">
-        <option value="">Todas as prioridades</option>
+    <select name="prioridade" aria-label="Prioridade">
+        <option value="">Prioridade</option>
         <?php foreach (PRIORIDADES as $valor => $nome): ?>
             <option value="<?= $valor ?>" <?= $prioridade === $valor ? 'selected' : '' ?>><?= $nome ?></option>
         <?php endforeach; ?>
@@ -93,39 +96,45 @@ require __DIR__ . '/../src/views/cabecalho.php';
         <label class="check"><input type="checkbox" name="meus" value="1" <?= $soMeus ? 'checked' : '' ?>> Só os meus</label>
     <?php endif; ?>
     <button type="submit" class="botao secundario">Filtrar</button>
-    <a href="index.php" class="nota">Limpar</a>
+    <?php if ($status !== '' || $prioridade !== '' || $busca !== '' || $soMeus): ?>
+        <a href="index.php" class="limpar">Limpar</a>
+    <?php endif; ?>
 </form>
 
 <?php if (!$chamados): ?>
-    <p class="vazio">Nenhum chamado encontrado.</p>
+    <p class="vazio">Nenhum chamado por aqui.</p>
 <?php else: ?>
-    <table class="tabela">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Título</th>
-                <th>Categoria</th>
-                <th>Prioridade</th>
-                <th>Status</th>
-                <?php if ($tecnico): ?><th>Solicitante</th><?php endif; ?>
-                <th>Técnico</th>
-                <th>Aberto em</th>
-            </tr>
-        </thead>
-        <tbody>
-        <?php foreach ($chamados as $c): ?>
-            <tr>
-                <td><?= (int) $c['id'] ?></td>
-                <td><a href="chamado.php?id=<?= (int) $c['id'] ?>"><?= e($c['titulo']) ?></a></td>
-                <td><?= e(CATEGORIAS[$c['categoria']] ?? $c['categoria']) ?></td>
-                <td><?= etiqueta($c['prioridade'], PRIORIDADES) ?></td>
-                <td><?= etiqueta($c['status'], STATUS) ?></td>
-                <?php if ($tecnico): ?><td><?= e($c['solicitante']) ?></td><?php endif; ?>
-                <td><?= $c['tecnico'] ? e($c['tecnico']) : '<span class="nota">—</span>' ?></td>
-                <td><?= data_br($c['criado_em']) ?></td>
-            </tr>
-        <?php endforeach; ?>
-        </tbody>
-    </table>
+    <div class="tabela-borda">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th class="col-id">#</th>
+                    <th>Chamado</th>
+                    <th>Prioridade</th>
+                    <th>Status</th>
+                    <th>Técnico</th>
+                    <th>Aberto em</th>
+                </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($chamados as $c): ?>
+                <tr>
+                    <td class="col-id"><?= (int) $c['id'] ?></td>
+                    <td>
+                        <a class="titulo-chamado" href="chamado.php?id=<?= (int) $c['id'] ?>"><?= e($c['titulo']) ?></a>
+                        <span class="sub">
+                            <?= e(CATEGORIAS[$c['categoria']] ?? $c['categoria']) ?>
+                            <?php if ($tecnico): ?>· <?= e($c['solicitante']) ?><?php endif; ?>
+                        </span>
+                    </td>
+                    <td><?= etiqueta($c['prioridade'], PRIORIDADES) ?></td>
+                    <td><?= etiqueta($c['status'], STATUS) ?></td>
+                    <td><?= $c['tecnico'] ? e($c['tecnico']) : '<span class="nota">—</span>' ?></td>
+                    <td class="data"><?= data_br($c['criado_em']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 <?php endif; ?>
 <?php require __DIR__ . '/../src/views/rodape.php'; ?>

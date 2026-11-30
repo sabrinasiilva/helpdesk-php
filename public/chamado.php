@@ -93,81 +93,94 @@ $historico = $stmt->fetchAll();
 $titulo = "Chamado #$id";
 require __DIR__ . '/../src/views/cabecalho.php';
 ?>
-<p><a href="index.php" class="nota">&larr; Voltar para a lista</a></p>
+<a href="index.php" class="voltar">&larr; Chamados</a>
 
-<section class="caixa">
-    <div class="titulo-linha">
-        <h1>#<?= $id ?> · <?= e($chamado['titulo']) ?></h1>
-        <div><?= etiqueta($chamado['prioridade'], PRIORIDADES) ?> <?= etiqueta($chamado['status'], STATUS) ?></div>
+<div class="chamado">
+    <div class="chamado-principal">
+        <header class="chamado-topo">
+            <span class="numero">#<?= $id ?></span>
+            <h1><?= e($chamado['titulo']) ?></h1>
+            <p class="sub">Aberto por <?= e($chamado['solicitante']) ?> em <?= data_br($chamado['criado_em']) ?></p>
+        </header>
+
+        <div class="descricao"><?= nl2br(e($chamado['descricao'])) ?></div>
+
+        <section>
+            <h2>Histórico</h2>
+            <?php if (!$historico): ?>
+                <p class="nota">Nenhuma atualização ainda.</p>
+            <?php else: ?>
+                <ol class="historico">
+                    <?php foreach ($historico as $item): ?>
+                        <?php if ($item['tipo'] === 'sistema'): ?>
+                            <li class="evento">
+                                <?= e($item['texto']) ?> <time><?= data_br($item['criado_em']) ?></time>
+                            </li>
+                        <?php else: ?>
+                            <li class="comentario">
+                                <div class="meta">
+                                    <strong><?= e($item['nome']) ?></strong>
+                                    <?php if ($item['perfil'] === 'tecnico'): ?><span class="papel">técnico</span><?php endif; ?>
+                                    <time><?= data_br($item['criado_em']) ?></time>
+                                </div>
+                                <p><?= nl2br(e($item['texto'])) ?></p>
+                            </li>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </ol>
+            <?php endif; ?>
+
+            <form method="post" class="formulario responder">
+                <?= csrf_campo() ?>
+                <input type="hidden" name="acao" value="comentar">
+                <textarea name="texto" rows="3" placeholder="Escreva um comentário" aria-label="Comentário" required></textarea>
+                <div><button type="submit" class="botao">Comentar</button></div>
+            </form>
+        </section>
     </div>
 
-    <dl class="detalhes">
-        <dt>Solicitante</dt><dd><?= e($chamado['solicitante']) ?> (<?= e($chamado['solicitante_email']) ?>)</dd>
-        <dt>Categoria</dt><dd><?= e(CATEGORIAS[$chamado['categoria']] ?? $chamado['categoria']) ?></dd>
-        <dt>Técnico</dt><dd><?= $chamado['tecnico'] ? e($chamado['tecnico']) : 'Ainda não atribuído' ?></dd>
-        <dt>Aberto em</dt><dd><?= data_br($chamado['criado_em']) ?></dd>
-        <dt>Resolvido em</dt><dd><?= data_br($chamado['resolvido_em']) ?></dd>
-    </dl>
-
-    <div class="descricao"><?= nl2br(e($chamado['descricao'])) ?></div>
-
-    <div class="acoes">
-        <?php if ($tecnico && (int) $chamado['tecnico_id'] !== $eu['id']): ?>
-            <form method="post">
-                <?= csrf_campo() ?>
-                <input type="hidden" name="acao" value="assumir">
-                <button type="submit" class="botao">Assumir chamado</button>
-            </form>
-        <?php endif; ?>
+    <aside class="chamado-lateral">
+        <dl class="detalhes">
+            <dt>Status</dt><dd><?= etiqueta($chamado['status'], STATUS) ?></dd>
+            <dt>Prioridade</dt><dd><?= etiqueta($chamado['prioridade'], PRIORIDADES) ?></dd>
+            <dt>Categoria</dt><dd><?= e(CATEGORIAS[$chamado['categoria']] ?? $chamado['categoria']) ?></dd>
+            <dt>Técnico</dt><dd><?= $chamado['tecnico'] ? e($chamado['tecnico']) : '<span class="nota">Ninguém ainda</span>' ?></dd>
+            <dt>Solicitante</dt><dd><?= e($chamado['solicitante']) ?><br><span class="nota"><?= e($chamado['solicitante_email']) ?></span></dd>
+            <dt>Resolvido em</dt><dd><?= data_br($chamado['resolvido_em']) ?></dd>
+        </dl>
 
         <?php if ($tecnico): ?>
-            <form method="post" class="em-linha">
-                <?= csrf_campo() ?>
-                <input type="hidden" name="acao" value="status">
-                <select name="status">
-                    <?php foreach (STATUS as $valor => $nome): ?>
-                        <option value="<?= $valor ?>" <?= $chamado['status'] === $valor ? 'selected' : '' ?>><?= $nome ?></option>
-                    <?php endforeach; ?>
-                </select>
-                <button type="submit" class="botao secundario">Mudar status</button>
-            </form>
+            <div class="acoes">
+                <?php if ((int) $chamado['tecnico_id'] !== $eu['id']): ?>
+                    <form method="post">
+                        <?= csrf_campo() ?>
+                        <input type="hidden" name="acao" value="assumir">
+                        <button type="submit" class="botao inteiro">Assumir chamado</button>
+                    </form>
+                <?php endif; ?>
+                <form method="post" class="em-linha">
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="acao" value="status">
+                    <select name="status" aria-label="Novo status">
+                        <?php foreach (STATUS as $valor => $nome): ?>
+                            <option value="<?= $valor ?>" <?= $chamado['status'] === $valor ? 'selected' : '' ?>><?= $nome ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <button type="submit" class="botao secundario">Salvar</button>
+                </form>
+            </div>
         <?php endif; ?>
 
         <?php if ($souSolicitante && $chamado['status'] === 'resolvido'): ?>
-            <form method="post">
-                <?= csrf_campo() ?>
-                <input type="hidden" name="acao" value="reabrir">
-                <button type="submit" class="botao secundario">O problema voltou? Reabrir</button>
-            </form>
+            <div class="acoes">
+                <p class="nota">O problema voltou?</p>
+                <form method="post">
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="acao" value="reabrir">
+                    <button type="submit" class="botao secundario inteiro">Reabrir chamado</button>
+                </form>
+            </div>
         <?php endif; ?>
-    </div>
-</section>
-
-<section class="caixa">
-    <h2>Histórico</h2>
-    <?php if (!$historico): ?>
-        <p class="nota">Nenhuma atualização ainda.</p>
-    <?php endif; ?>
-    <ol class="historico">
-        <?php foreach ($historico as $item): ?>
-            <li class="<?= $item['tipo'] === 'sistema' ? 'sistema' : '' ?>">
-                <div class="meta">
-                    <strong><?= e($item['nome']) ?></strong>
-                    <?= $item['perfil'] === 'tecnico' ? '<small>técnico</small>' : '' ?>
-                    · <?= data_br($item['criado_em']) ?>
-                </div>
-                <div><?= nl2br(e($item['texto'])) ?></div>
-            </li>
-        <?php endforeach; ?>
-    </ol>
-
-    <form method="post" class="formulario">
-        <?= csrf_campo() ?>
-        <input type="hidden" name="acao" value="comentar">
-        <label>Adicionar comentário
-            <textarea name="texto" rows="3" required></textarea>
-        </label>
-        <button type="submit" class="botao">Enviar</button>
-    </form>
-</section>
+    </aside>
+</div>
 <?php require __DIR__ . '/../src/views/rodape.php'; ?>

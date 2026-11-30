@@ -42,8 +42,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $titulo = 'Novo chamado';
 require __DIR__ . '/../src/views/cabecalho.php';
 ?>
-<section class="caixa">
-    <h1>Abrir chamado</h1>
+<a href="index.php" class="voltar">&larr; Chamados</a>
+<section class="caixa media">
+    <h1>Novo chamado</h1>
+    <p class="sub">Quanto mais detalhes, mais rápido o atendimento.</p>
     <?php if ($erros): ?>
         <ul class="aviso aviso-erro"><?php foreach ($erros as $erro): ?><li><?= e($erro) ?></li><?php endforeach; ?></ul>
     <?php endif; ?>

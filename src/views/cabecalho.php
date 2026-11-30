@@ -1,6 +1,7 @@
 <?php
 $logado = usuario();
 $aviso = pegar_flash();
+$atual = basename($_SERVER['SCRIPT_NAME']);
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -12,11 +13,12 @@ $aviso = pegar_flash();
 </head>
 <body>
 <header class="topo">
+<div class="topo-conteudo">
     <a class="marca" href="index.php">Helpdesk</a>
     <?php if ($logado): ?>
         <nav>
-            <a href="index.php">Chamados</a>
-            <a href="novo.php">Novo chamado</a>
+            <a href="index.php" class="<?= in_array($atual, ['index.php', 'chamado.php'], true) ? 'ativo' : '' ?>">Chamados</a>
+            <a href="novo.php" class="<?= $atual === 'novo.php' ? 'ativo' : '' ?>">Novo chamado</a>
         </nav>
         <div class="quem">
             <span><?= e($logado['nome']) ?> <small><?= $logado['perfil'] === 'tecnico' ? 'técnico' : 'usuário' ?></small></span>
@@ -26,6 +28,7 @@ $aviso = pegar_flash();
             </form>
         </div>
     <?php endif; ?>
+</div>
 </header>
 <main>
 <?php if ($aviso): ?>
