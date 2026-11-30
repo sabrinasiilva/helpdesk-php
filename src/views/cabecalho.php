@@ -1,5 +1,4 @@
 <?php
-// Topo de todas as páginas. Antes de incluir, a página define $titulo.
 $logado = usuario();
 $aviso = pegar_flash();
 ?>

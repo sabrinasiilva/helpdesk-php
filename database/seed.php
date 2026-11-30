@@ -1,6 +1,4 @@
 <?php
-// Popula o banco com usuários e chamados de exemplo.
-// Rode depois do schema.sql:  php database/seed.php
 
 if (PHP_SAPI !== 'cli') {
     exit("Rode pelo terminal: php database/seed.php\n");
@@ -20,9 +18,9 @@ $pdo->beginTransaction();
 $novoUsuario = $pdo->prepare('INSERT INTO usuarios (nome, email, senha_hash, perfil) VALUES (?, ?, ?, ?)');
 $ids = [];
 foreach ([
-    ['tecnico', 'Carla Técnica', 'tecnico@helpdesk.local', 'tecnico123', 'tecnico'],
-    ['ana',     'Ana Souza',     'ana@helpdesk.local',     'usuario123', 'usuario'],
-    ['bruno',   'Bruno Lima',    'bruno@helpdesk.local',   'usuario123', 'usuario'],
+    ['tecnico', 'Carla Mendes', 'tecnico@helpdesk.local', 'tecnico123', 'tecnico'],
+    ['ana',     'Ana Souza',    'ana@helpdesk.local',     'usuario123', 'usuario'],
+    ['bruno',   'Bruno Lima',   'bruno@helpdesk.local',   'usuario123', 'usuario'],
 ] as [$chave, $nome, $email, $senha, $perfil]) {
     $novoUsuario->execute([$nome, $email, password_hash($senha, PASSWORD_DEFAULT), $perfil]);
     $ids[$chave] = (int) $pdo->lastInsertId();
@@ -42,7 +40,7 @@ $chamados = [
         "Desde hoje cedo aparece \"usuário bloqueado\" quando tento entrar.\nJá tentei redefinir a senha e não chegou e-mail.",
         'acesso', 'alta', 'resolvido', 'ana', 'tecnico', '-3 days', '-3 days +2 hours',
         [
-            ['tecnico', 'Carla Técnica assumiu o chamado.', 'sistema', '-3 days +20 minutes'],
+            ['tecnico', 'Carla Mendes assumiu o chamado.', 'sistema', '-3 days +20 minutes'],
             ['tecnico', 'O usuário foi bloqueado após 5 tentativas. Desbloqueei e reenviei o link de senha.', 'comentario', '-3 days +1 hour'],
             ['ana', 'Funcionou, obrigada!', 'comentario', '-3 days +2 hours'],
             ['tecnico', 'Status alterado de "Em andamento" para "Resolvido".', 'sistema', '-3 days +2 hours'],
@@ -53,7 +51,7 @@ $chamados = [
         'O relatório mensal de horas extras mostra 0h para todo o setor financeiro, mas no espelho de ponto as horas aparecem.',
         'sistema', 'alta', 'em_andamento', 'bruno', 'tecnico', '-1 day', null,
         [
-            ['tecnico', 'Carla Técnica assumiu o chamado.', 'sistema', '-1 day +30 minutes'],
+            ['tecnico', 'Carla Mendes assumiu o chamado.', 'sistema', '-1 day +30 minutes'],
             ['tecnico', 'Consegui reproduzir. O filtro do relatório está ignorando quem mudou de setor no mês. Investigando.', 'comentario', '-1 day +3 hours'],
         ],
     ],

@@ -1,6 +1,3 @@
--- Helpdesk: estrutura do banco
--- Rode este arquivo uma vez (phpMyAdmin > Importar, ou: mysql -u root < database/schema.sql)
-
 CREATE DATABASE IF NOT EXISTS helpdesk
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
@@ -34,7 +31,6 @@ CREATE TABLE IF NOT EXISTS chamados (
   INDEX idx_chamados_solicitante (solicitante_id)
 ) ENGINE=InnoDB;
 
--- Histórico do chamado: comentários das pessoas e registros automáticos (mudança de status etc.)
 CREATE TABLE IF NOT EXISTS comentarios (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   chamado_id  INT UNSIGNED NOT NULL,

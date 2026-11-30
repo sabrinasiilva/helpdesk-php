@@ -18,7 +18,6 @@ function buscar_chamado(int $id): ?array
     return $stmt->fetch() ?: null;
 }
 
-// Grava uma linha no histórico do chamado.
 function registrar(int $chamadoId, int $autorId, string $texto, string $tipo = 'comentario'): void
 {
     $stmt = db()->prepare('INSERT INTO comentarios (chamado_id, autor_id, texto, tipo) VALUES (?, ?, ?, ?)');
@@ -28,7 +27,6 @@ function registrar(int $chamadoId, int $autorId, string $texto, string $tipo = '
 $chamado = buscar_chamado($id);
 $souSolicitante = $chamado && (int) $chamado['solicitante_id'] === $eu['id'];
 
-// Usuário comum só abre os próprios chamados. Para os outros, finge que não existe.
 if (!$chamado || (!$tecnico && !$souSolicitante)) {
     flash('erro', 'Chamado não encontrado.');
     redirecionar('index.php');
@@ -48,7 +46,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('ok', 'Comentário adicionado.');
         }
     } elseif ($acao === 'assumir' && $tecnico) {
-        // Transação: o UPDATE e o registro no histórico acontecem juntos ou nenhum acontece.
         $pdo->beginTransaction();
         $pdo->prepare(
             "UPDATE chamados
@@ -80,7 +77,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         flash('ok', 'Chamado reaberto.');
     }
 
-    // Padrão POST-redirect-GET: recarregar a página não reenvia o formulário.
     redirecionar("chamado.php?id=$id");
 }
 

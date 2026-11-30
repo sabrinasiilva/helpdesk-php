@@ -1,6 +1,4 @@
 <?php
-// Configuração do banco. Os valores padrão funcionam com o XAMPP (usuário root sem senha).
-// Para outro ambiente, defina as variáveis DB_HOST, DB_PORT, DB_NAME, DB_USER e DB_PASS.
 
 return [
     'db' => [

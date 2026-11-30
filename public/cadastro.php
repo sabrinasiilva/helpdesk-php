@@ -38,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$erros) {
-        // Todo cadastro pelo site é de usuário comum. Técnicos são criados pelo seed ou direto no banco.
         $stmt = db()->prepare('INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)');
         $stmt->execute([$nome, $email, password_hash($senha, PASSWORD_DEFAULT)]);
 

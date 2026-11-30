@@ -4,18 +4,16 @@ require __DIR__ . '/../src/bootstrap.php';
 $eu = exigir_login();
 $tecnico = eh_tecnico();
 
-// Filtros vindos da URL (?status=aberto&prioridade=alta&busca=senha&meus=1)
 $status = campo($_GET, 'status');
 $prioridade = campo($_GET, 'prioridade');
 $busca = campo($_GET, 'busca');
 $soMeus = $tecnico && campo($_GET, 'meus') === '1';
 
-// Monta o WHERE aos poucos, sempre com "?" e os valores separados em $params.
 $where = [];
 $params = [];
 
 if (!$tecnico) {
-    $where[] = 'c.solicitante_id = ?';   // usuário comum só vê os próprios chamados
+    $where[] = 'c.solicitante_id = ?';
     $params[] = $eu['id'];
 }
 if ($soMeus) {
@@ -48,7 +46,6 @@ $stmt = db()->prepare($sql);
 $stmt->execute($params);
 $chamados = $stmt->fetchAll();
 
-// Resumo para o técnico: quantos chamados em cada status e tempo médio até resolver.
 $resumo = null;
 if ($tecnico) {
     $resumo = db()->query(

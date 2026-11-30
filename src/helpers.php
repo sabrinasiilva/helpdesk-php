@@ -1,5 +1,4 @@
 <?php
-// Funções pequenas usadas em todas as páginas.
 
 const STATUS = [
     'aberto'       => 'Aberto',
@@ -20,13 +19,11 @@ const CATEGORIAS = [
     'outro'    => 'Outro',
 ];
 
-// Escapa texto antes de mostrar no HTML (evita XSS).
 function e(mixed $valor): string
 {
     return htmlspecialchars((string) ($valor ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
-// Lê um campo de $_GET ou $_POST sempre como texto (ignora arrays enviados de propósito).
 function campo(array $origem, string $nome): string
 {
     $valor = $origem[$nome] ?? '';
@@ -39,7 +36,6 @@ function redirecionar(string $url): never
     exit;
 }
 
-// Mensagem que aparece uma vez na próxima página.
 function flash(string $tipo, string $mensagem): void
 {
     $_SESSION['flash'] = ['tipo' => $tipo, 'msg' => $mensagem];
@@ -52,7 +48,6 @@ function pegar_flash(): ?array
     return $flash;
 }
 
-// Proteção CSRF: todo formulário POST leva um token que só a sessão conhece.
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf'])) {
@@ -79,7 +74,6 @@ function data_br(?string $data): string
     return $data ? date('d/m/Y H:i', strtotime($data)) : '—';
 }
 
-// Etiqueta colorida para status e prioridade.
 function etiqueta(string $valor, array $nomes): string
 {
     return '<span class="etiqueta etiqueta-' . e($valor) . '">' . e($nomes[$valor] ?? $valor) . '</span>';

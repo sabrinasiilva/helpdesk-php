@@ -1,5 +1,4 @@
 <?php
-// Login, logout e controle de acesso.
 
 function usuario(): ?array
 {
@@ -11,7 +10,6 @@ function eh_tecnico(): bool
     return (usuario()['perfil'] ?? '') === 'tecnico';
 }
 
-// Chame no topo de toda página que precisa de login.
 function exigir_login(): array
 {
     $usuario = usuario();
@@ -32,7 +30,7 @@ function entrar(string $email, string $senha): bool
         return false;
     }
 
-    session_regenerate_id(true); // novo id de sessão após o login (evita session fixation)
+    session_regenerate_id(true);
     unset($usuario['senha_hash']);
     $usuario['id'] = (int) $usuario['id'];
     $_SESSION['usuario'] = $usuario;

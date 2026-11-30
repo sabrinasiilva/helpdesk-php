@@ -36,9 +36,5 @@ require __DIR__ . '/../src/views/cabecalho.php';
         <button type="submit" class="botao">Entrar</button>
     </form>
     <p class="nota">Não tem conta? <a href="cadastro.php">Cadastre-se</a></p>
-    <p class="nota">
-        Demonstração: <code>tecnico@helpdesk.local</code> / <code>tecnico123</code>
-        ou <code>ana@helpdesk.local</code> / <code>usuario123</code>
-    </p>
 </section>
 <?php require __DIR__ . '/../src/views/rodape.php'; ?>
